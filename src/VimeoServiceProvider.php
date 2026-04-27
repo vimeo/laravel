@@ -103,7 +103,6 @@ class VimeoServiceProvider extends ServiceProvider
         $this->app->singleton('vimeo', function (Container $app) : VimeoManager {
             /** @var \Illuminate\Contracts\Config\Repository */
             $config = $app->make('config');
-            /** @var \Vimeo\Laravel\VimeoFactory */
             $factory = $app->make('vimeo.factory');
 
             return new VimeoManager($config, $factory);
@@ -120,7 +119,6 @@ class VimeoServiceProvider extends ServiceProvider
     protected function registerBindings()
     {
         $this->app->bind('vimeo.connection', function (Container $app) : Vimeo {
-            /** @var VimeoManager */
             $manager = $app->make('vimeo');
 
             /** @var Vimeo */
