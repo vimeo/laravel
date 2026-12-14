@@ -14,6 +14,11 @@
 
     <issueHandlers>
         <LessSpecificReturnType errorLevel="info"/>
+        <UndefinedClass>
+            <errorLevel type="suppress">
+                <referencedClass name="Laravel\Lumen\Application"/>
+            </errorLevel>
+        </UndefinedClass>
     </issueHandlers>
     <plugins>
         <pluginClass class="Psalm\LaravelPlugin\Plugin"/>
